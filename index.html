@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rechelle Marin Mansayon - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&family=Caveat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd1e8 50%, #ffb6c1 75%, #ffc0cb 100%);
+            min-height: 100vh;
+        }
+        
+        /* Floating Rose Animations */
+        .floating-rose {
+            animation: floatRose 8s ease-in-out infinite;
+        }
+        
+        .floating-rose:nth-child(2) { animation-delay: -2s; }
+        .floating-rose:nth-child(3) { animation-delay: -4s; }
+        .floating-rose:nth-child(4) { animation-delay: -6s; }
+        
+        @keyframes floatRose {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-3deg); }
+            75% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        /* Card Flip Animation */
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 400px;
+        }
+        
+        .flip-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        
+        .flip-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #dc143c, #b91372);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Sparkle Animation */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff69b4;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Header Animation */
+        .header-animate {
+            animation: headerSlideIn 1.5s ease-out;
+        }
+        
+        @keyframes headerSlideIn {
+            0% { opacity: 0; transform: translateY(-50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Card Hover Effects */
+        .portfolio-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+        }
+        
+        /* Custom Input Styles */
+        .custom-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #ffb6c1;
+            border-radius: 15px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .custom-input:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+        }
+        
+        /* Button Styles */
+        .cute-button {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+        }
+        
+        .cute-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 105, 180, 0.4);
+        }
+        
+        /* Photo Upload Area */
+        .photo-upload {
+            border: 3px dashed #ffb6c1;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .photo-upload:hover {
+            border-color: #ff69b4;
+            background: rgba(255, 182, 193, 0.2);
+        }
+        
+        /* Rose SVG */
+        .rose-svg {
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+        
+        /* Decorative Border */
+        .decorative-border {
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1, #ffc0cb, #ffb6c1);
+            padding: 3px;
+            border-radius: 20px;
+        }
+        
+        /* Fade In Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Navigation Styles */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .card-container { height: 350px; }
+        }
+        
+        @media (max-width: 480px) {
+            .card-container { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Decorative Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="floating-rose absolute top-20 left-10 opacity-20">
+            <svg width="60" height="60" viewBox="0 0 100 100" class="rose-svg">
+                <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+            </svg>
+        </div>
+        <div class="floating-rose absolute top-40 right-20 opacity-15">
+            <svg width="80" height="80" viewBox="0 0 100 100" class="rose-svg">
+                <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+            </svg>
+        </div>
+        <div class="floating-rose absolute bottom-32 left-20 opacity-10">
+            <svg width="70" height="70" viewBox="0 0 100 100" class="rose-svg">
+                <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+            </svg>
+        </div>
+        <div class="floating-rose absolute top-60 right-10 opacity-25">
+            <svg width="50" height="50" viewBox="0 0 100 100" class="rose-svg">
+                <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+            </svg>
+        </div>
+        
+        <!-- Sparkles -->
+        <div class="sparkle" style="top: 15%; left: 25%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 35%; right: 20%; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="bottom: 40%; left: 15%; animation-delay: 1s;"></div>
+        <div class="sparkle" style="bottom: 25%; right: 30%; animation-delay: 1.5s;"></div>
+        <div class="sparkle" style="top: 50%; left: 5%; animation-delay: 2s;"></div>
+        <div class="sparkle" style="top: 70%; right: 5%; animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-10 bg-white bg-opacity-90 backdrop-blur-sm shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <svg width="30" height="30" viewBox="0 0 100 100" class="rose-svg">
+                        <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                        <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                        <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+                    </svg>
+                    <span class="text-xl font-bold gradient-text">Portfolio</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link text-pink-600 hover:text-pink-800 font-medium">About</a>
+                    <a href="#skills" class="nav-link text-pink-600 hover:text-pink-800 font-medium">Skills</a>
+                    <a href="#projects" class="nav-link text-pink-600 hover:text-pink-800 font-medium">Projects</a>
+                    <a href="#contact" class="nav-link text-pink-600 hover:text-pink-800 font-medium">Contact</a>
+                </div>
+                <button onclick="toggleCustomizer()" class="cute-button text-sm">
+                    ✨ Customize
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Customization Panel -->
+    <div id="customizerPanel" class="fixed right-0 top-0 h-full w-80 bg-white bg-opacity-95 backdrop-blur-sm shadow-2xl transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold gradient-text" style="font-family: 'Dancing Script', cursive;">Customize Cards</h3>
+                <button onclick="toggleCustomizer()" class="text-pink-500 hover:text-pink-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Card Selector -->
+            <div class="mb-6">
+                <label class="block text-pink-600 font-semibold mb-3">Select Card to Edit</label>
+                <select id="cardSelector" class="w-full custom-input" onchange="selectCard()">
+                    <option value="about">About Me</option>
+                    <option value="skills">Skills</option>
+                    <option value="projects">Projects</option>
+                    <option value="contact">Contact</option>
+                </select>
+            </div>
+            
+            <!-- Photo Upload -->
+            <div class="mb-6">
+                <label class="block text-pink-600 font-semibold mb-3">Card Photo</label>
+                <div class="photo-upload p-4 text-center" onclick="document.getElementById('cardPhotoInput').click()">
+                    <div id="cardPhotoPreview" class="hidden">
+                        <img id="cardPreviewImg" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-pink-300">
+                    </div>
+                    <div id="cardPhotoPlaceholder">
+                        <svg class="w-10 h-10 mx-auto text-pink-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        <p class="text-pink-600 text-sm">Click to upload</p>
+                    </div>
+                </div>
+                <input type="file" id="cardPhotoInput" accept="image/*" class="hidden" onchange="handleCardPhotoUpload(event)">
+            </div>
+            
+            <!-- Message Editor -->
+            <div class="mb-6">
+                <label class="block text-pink-600 font-semibold mb-3">Card Message</label>
+                <textarea id="cardMessageInput" class="w-full custom-input" rows="4" placeholder="Enter your message..." onchange="updateCardContent()"></textarea>
+            </div>
+            
+            <!-- Sender Name -->
+            <div class="mb-6">
+                <label class="block text-pink-600 font-semibold mb-3">From</label>
+                <input type="text" id="cardSenderInput" class="w-full custom-input" placeholder="Sender name" onchange="updateCardContent()">
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <button onclick="resetCard()" class="w-full cute-button" style="background: linear-gradient(45deg, #ff9800, #f57c00);">
+                    🔄 Reset Card
+                </button>
+                <button onclick="downloadCard()" class="w-full cute-button" style="background: linear-gradient(45deg, #9c27b0, #673ab7);">
+                    💾 Save Content
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative z-10">
+        <!-- Header -->
+        <header class="text-center py-16 header-animate">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="relative inline-block">
+                    <h1 class="text-6xl md:text-8xl font-bold gradient-text mb-4" style="font-family: 'Playfair Display', serif;">
+                        Rechelle Marin Mansayon
+                    </h1>
+                    <div class="absolute -top-4 -right-4">
+                        <svg width="40" height="40" viewBox="0 0 100 100" class="rose-svg">
+                            <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                            <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                            <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-xl md:text-2xl text-pink-600 font-medium mb-8" style="font-family: 'Dancing Script', cursive;">
+                    Creative Professional & Digital Artist
+                </p>
+                <div class="flex justify-center items-center space-x-4">
+                    <div class="h-1 w-20 bg-gradient-to-r from-pink-300 to-pink-500 rounded-full"></div>
+                    <span class="text-3xl">🌸</span>
+                    <div class="h-1 w-20 bg-gradient-to-r from-pink-500 to-pink-300 rounded-full"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Portfolio Cards Grid -->
+        <main class="max-w-7xl mx-auto px-4 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- About Me Card -->
+                <div id="about" class="card-container fade-in">
+                    <div class="flip-card portfolio-card decorative-border" onclick="flipCard('aboutCard')">
+                        <div class="card-face" id="aboutCard">
+                            <div class="bg-white rounded-[17px] h-full p-8 relative overflow-hidden">
+                                <!-- Decorative Rose -->
+                                <div class="absolute top-4 right-4">
+                                    <svg width="30" height="30" viewBox="0 0 100 100" class="rose-svg">
+                                        <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                                        <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                                        <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+                                    </svg>
+                                </div>
+                                
+                                <h2 class="text-3xl font-bold gradient-text mb-6" style="font-family: 'Dancing Script', cursive;">About Me 💖</h2>
+                                
+                                <div class="flex flex-col items-center text-center">
+                                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-pink-200 to-pink-400 p-1 mb-4">
+                                        <div id="aboutPhoto" class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                            <svg class="w-12 h-12 text-pink-300" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="text-gray-700 leading-relaxed mb-4" style="font-family: 'Caveat', cursive; font-size: 1.1rem;">
+                                        Hello! I'm a passionate creative professional who loves bringing ideas to life through design and innovation.
+                                    </p>
+                                    
+                                    <p class="text-pink-500 text-sm font-medium">💫 Click to flip and read more 💫</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-face card-back">
+                            <div class="bg-gradient-to-br from-pink-50 to-white rounded-[17px] h-full p-8 flex flex-col justify-center">
+                                <div class="text-center">
+                                    <h3 class="text-2xl font-bold gradient-text mb-4" style="font-family: 'Caveat', cursive;">Personal Message</h3>
+                                    <div class="bg-white p-6 rounded-2xl border-2 border-pink-200 shadow-lg">
+                                        <p id="aboutMessage" class="text-gray-700 leading-relaxed" style="font-family: 'Caveat', cursive; font-size: 1.1rem;">
+                                            I believe in the power of creativity to transform ideas into beautiful realities. Every project is an opportunity to learn, grow, and make a positive impact! 🌸
+                                        </p>
+                                        <div class="mt-4">
+                                            <p class="text-pink-600 font-semibold" style="font-family: 'Dancing Script', cursive;">With passion,</p>
+                                            <p id="aboutSender" class="text-xl font-bold gradient-text" style="font-family: 'Dancing Script', cursive;">Rechelle</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Card -->
+                <div id="skills" class="card-container fade-in" style="animation-delay: 0.2s;">
+                    <div class="flip-card portfolio-card decorative-border" onclick="flipCard('skillsCard')">
+                        <div class="card-face" id="skillsCard">
+                            <div class="bg-white rounded-[17px] h-full p-8 relative overflow-hidden">
+                                <div class="absolute top-4 right-4">
+                                    <svg width="30" height="30" viewBox="0 0 100 100" class="rose-svg">
+                                        <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                                        <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                                        <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+                                    </svg>
+                                </div>
+                                
+                                <h2 class="text-3xl font-bold gradient-text mb-6" style="font-family: 'Dancing Script', cursive;">My Skills ✨</h2>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">🎨</span>
+                                        <div>
+                                            <h3 class="font-semibold text-pink-600">Creative Design</h3>
+                                            <div class="w-full bg-pink-100 rounded-full h-2">
+                                                <div class="bg-gradient-to-r from-pink-400 to-pink-600 h-2 rounded-full" style="width: 90%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">💻</span>
+                                        <div>
+                                            <h3 class="font-semibold text-pink-600">Web Development</h3>
+                                            <div class="w-full bg-pink-100 rounded-full h-2">
+                                                <div class="bg-gradient-to-r from-pink-400 to-pink-600 h-2 rounded-full" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">📱</span>
+                                        <div>
+                                            <h3 class="font-semibold text-pink-600">UI/UX Design</h3>
+                                            <div class="w-full bg-pink-100 rounded-full h-2">
+                                                <div class="bg-gradient-to-r from-pink-400 to-pink-600 h-2 rounded-full" style="width: 88%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-pink-500 text-sm font-medium text-center mt-6">💫 Click to see my expertise message 💫</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-face card-back">
+                            <div class="bg-gradient-to-br from-pink-50 to-white rounded-[17px] h-full p-8 flex flex-col justify-center">
+                                <div class="text-center">
+                                    <h3 class="text-2xl font-bold gradient-text mb-4" style="font-family: 'Caveat', cursive;">My Expertise</h3>
+                                    <div class="bg-white p-6 rounded-2xl border-2 border-pink-200 shadow-lg">
+                                        <p id="skillsMessage" class="text-gray-700 leading-relaxed" style="font-family: 'Caveat', cursive; font-size: 1.1rem;">
+                                            I specialize in creating beautiful, functional designs that tell stories and solve problems. From concept to completion, I bring creativity and technical expertise to every project! 🚀
+                                        </p>
+                                        <div class="mt-4">
+                                            <p class="text-pink-600 font-semibold" style="font-family: 'Dancing Script', cursive;">Crafted with love,</p>
+                                            <p id="skillsSender" class="text-xl font-bold gradient-text" style="font-family: 'Dancing Script', cursive;">Your Designer</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Card -->
+                <div id="projects" class="card-container fade-in" style="animation-delay: 0.4s;">
+                    <div class="flip-card portfolio-card decorative-border" onclick="flipCard('projectsCard')">
+                        <div class="card-face" id="projectsCard">
+                            <div class="bg-white rounded-[17px] h-full p-8 relative overflow-hidden">
+                                <div class="absolute top-4 right-4">
+                                    <svg width="30" height="30" viewBox="0 0 100 100" class="rose-svg">
+                                        <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                                        <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                                        <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+                                    </svg>
+                                </div>
+                                
+                                <h2 class="text-3xl font-bold gradient-text mb-6" style="font-family: 'Dancing Script', cursive;">My Projects 🚀</h2>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-gradient-to-r from-pink-50 to-white p-4 rounded-lg border border-pink-200">
+                                        <div class="flex items-center space-x-3 mb-2">
+                                            <span class="text-xl">🌐</span>
+                                            <h3 class="font-semibold text-pink-600">Portfolio Website</h3>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Interactive personal portfolio with custom animations</p>
+                                    </div>
+                                    
+                                    <div class="bg-gradient-to-r from-pink-50 to-white p-4 rounded-lg border border-pink-200">
+                                        <div class="flex items-center space-x-3 mb-2">
+                                            <span class="text-xl">📱</span>
+                                            <h3 class="font-semibold text-pink-600">Mobile App Design</h3>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">User-friendly interface for lifestyle application</p>
+                                    </div>
+                                    
+                                    <div class="bg-gradient-to-r from-pink-50 to-white p-4 rounded-lg border border-pink-200">
+                                        <div class="flex items-center space-x-3 mb-2">
+                                            <span class="text-xl">🎨</span>
+                                            <h3 class="font-semibold text-pink-600">Brand Identity</h3>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Complete branding package for creative agency</p>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-pink-500 text-sm font-medium text-center mt-4">💫 Click to see project details 💫</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-face card-back">
+                            <div class="bg-gradient-to-br from-pink-50 to-white rounded-[17px] h-full p-8 flex flex-col justify-center">
+                                <div class="text-center">
+                                    <h3 class="text-2xl font-bold gradient-text mb-4" style="font-family: 'Caveat', cursive;">Project Showcase</h3>
+                                    <div class="bg-white p-6 rounded-2xl border-2 border-pink-200 shadow-lg">
+                                        <div id="projectsPhoto" class="w-20 h-20 rounded-lg bg-gradient-to-br from-pink-200 to-pink-400 mx-auto mb-4 flex items-center justify-center">
+                                            <span class="text-2xl">🎯</span>
+                                        </div>
+                                        <p id="projectsMessage" class="text-gray-700 leading-relaxed" style="font-family: 'Caveat', cursive; font-size: 1.1rem;">
+                                            Each project represents a unique challenge and creative solution. I love turning complex problems into elegant, user-friendly experiences that make a difference! 💡
+                                        </p>
+                                        <div class="mt-4">
+                                            <p class="text-pink-600 font-semibold" style="font-family: 'Dancing Script', cursive;">Built with care,</p>
+                                            <p id="projectsSender" class="text-xl font-bold gradient-text" style="font-family: 'Dancing Script', cursive;">The Creator</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Card -->
+                <div id="contact" class="card-container fade-in" style="animation-delay: 0.6s;">
+                    <div class="flip-card portfolio-card decorative-border" onclick="flipCard('contactCard')">
+                        <div class="card-face" id="contactCard">
+                            <div class="bg-white rounded-[17px] h-full p-8 relative overflow-hidden">
+                                <div class="absolute top-4 right-4">
+                                    <svg width="30" height="30" viewBox="0 0 100 100" class="rose-svg">
+                                        <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                                        <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                                        <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+                                    </svg>
+                                </div>
+                                
+                                <h2 class="text-3xl font-bold gradient-text mb-6" style="font-family: 'Dancing Script', cursive;">Get In Touch 💌</h2>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-center space-x-4 p-3 bg-gradient-to-r from-pink-50 to-white rounded-lg border border-pink-200">
+                                        <span class="text-2xl">📧</span>
+                                        <div>
+                                            <h3 class="font-semibold text-pink-600">Email</h3>
+                                            <p class="text-gray-600 text-sm">rechelle.mansayon@email.com</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4 p-3 bg-gradient-to-r from-pink-50 to-white rounded-lg border border-pink-200">
+                                        <span class="text-2xl">💼</span>
+                                        <div>
+                                            <h3 class="font-semibold text-pink-600">LinkedIn</h3>
+                                            <p class="text-gray-600 text-sm">linkedin.com/in/rechelle-mansayon</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4 p-3 bg-gradient-to-r from-pink-50 to-white rounded-lg border border-pink-200">
+                                        <span class="text-2xl">🎨</span>
+                                        <div>
+                                            <h3 class="font-semibold text-pink-600">Portfolio</h3>
+                                            <p class="text-gray-600 text-sm">behance.net/rechelle-mansayon</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-pink-500 text-sm font-medium text-center mt-6">💫 Click to see my message 💫</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-face card-back">
+                            <div class="bg-gradient-to-br from-pink-50 to-white rounded-[17px] h-full p-8 flex flex-col justify-center">
+                                <div class="text-center">
+                                    <h3 class="text-2xl font-bold gradient-text mb-4" style="font-family: 'Caveat', cursive;">Let's Connect!</h3>
+                                    <div class="bg-white p-6 rounded-2xl border-2 border-pink-200 shadow-lg">
+                                        <p id="contactMessage" class="text-gray-700 leading-relaxed" style="font-family: 'Caveat', cursive; font-size: 1.1rem;">
+                                            I'd love to hear from you! Whether you have a project in mind, want to collaborate, or just want to say hello, don't hesitate to reach out. Let's create something amazing together! 🌟
+                                        </p>
+                                        <div class="mt-4">
+                                            <p class="text-pink-600 font-semibold" style="font-family: 'Dancing Script', cursive;">Looking forward to connecting,</p>
+                                            <p id="contactSender" class="text-xl font-bold gradient-text" style="font-family: 'Dancing Script', cursive;">Rechelle</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-12 bg-white bg-opacity-50 backdrop-blur-sm">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="flex justify-center items-center space-x-4 mb-4">
+                    <div class="h-1 w-20 bg-gradient-to-r from-pink-300 to-pink-500 rounded-full"></div>
+                    <svg width="40" height="40" viewBox="0 0 100 100" class="rose-svg">
+                        <path d="M50 20 C30 20, 20 35, 20 50 C20 65, 35 80, 50 80 C65 80, 80 65, 80 50 C80 35, 70 20, 50 20 Z" fill="#ff69b4" opacity="0.6"/>
+                        <path d="M50 25 C35 25, 25 35, 25 50 C25 60, 35 70, 50 70 C65 70, 75 60, 75 50 C75 35, 65 25, 50 25 Z" fill="#ff1493" opacity="0.8"/>
+                        <path d="M50 30 C40 30, 30 40, 30 50 C30 55, 40 65, 50 65 C60 65, 70 55, 70 50 C70 40, 60 30, 50 30 Z" fill="#dc143c"/>
+                    </svg>
+                    <div class="h-1 w-20 bg-gradient-to-r from-pink-500 to-pink-300 rounded-full"></div>
+                </div>
+                <p class="text-pink-600 font-medium" style="font-family: 'Dancing Script', cursive; font-size: 1.2rem;">
+                    Made with 💖 by Rechelle Marin Mansayon
+                </p>
+                <p class="text-pink-400 text-sm mt-2">© 2024 All rights reserved</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let currentCard = 'about';
+        let cardData = {
+            about: {
+                message: "I believe in the power of creativity to transform ideas into beautiful realities. Every project is an opportunity to learn, grow, and make a positive impact! 🌸",
+                sender: "Rechelle",
+                photo: null
+            },
+            skills: {
+                message: "I specialize in creating beautiful, functional designs that tell stories and solve problems. From concept to completion, I bring creativity and technical expertise to every project! 🚀",
+                sender: "Your Designer",
+                photo: null
+            },
+            projects: {
+                message: "Each project represents a unique challenge and creative solution. I love turning complex problems into elegant, user-friendly experiences that make a difference! 💡",
+                sender: "The Creator",
+                photo: null
+            },
+            contact: {
+                message: "I'd love to hear from you! Whether you have a project in mind, want to collaborate, or just want to say hello, don't hesitate to reach out. Let's create something amazing together! 🌟",
+                sender: "Rechelle",
+                photo: null
+            }
+        };
+
+        // Toggle customizer panel
+        function toggleCustomizer() {
+            const panel = document.getElementById('customizerPanel');
+            panel.classList.toggle('translate-x-full');
+        }
+
+        // Flip card functionality
+        function flipCard(cardId) {
+            const card = document.getElementById(cardId).parentElement;
+            card.classList.toggle('flipped');
+        }
+
+        // Select card to edit
+        function selectCard() {
+            currentCard = document.getElementById('cardSelector').value;
+            loadCardData();
+        }
+
+        // Load card data into form
+        function loadCardData() {
+            const data = cardData[currentCard];
+            document.getElementById('cardMessageInput').value = data.message;
+            document.getElementById('cardSenderInput').value = data.sender;
+            
+            // Reset photo preview
+            document.getElementById('cardPhotoPreview').classList.add('hidden');
+            document.getElementById('cardPhotoPlaceholder').classList.remove('hidden');
+            document.getElementById('cardPhotoInput').value = '';
+        }
+
+        // Handle photo upload
+        function handleCardPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoPreview = document.getElementById('cardPhotoPreview');
+                    const photoPlaceholder = document.getElementById('cardPhotoPlaceholder');
+                    const previewImg = document.getElementById('cardPreviewImg');
+                    
+                    previewImg.src = e.target.result;
+                    photoPreview.classList.remove('hidden');
+                    photoPlaceholder.classList.add('hidden');
+                    
+                    // Store photo data
+                    cardData[currentCard].photo = e.target.result;
+                    updateCardContent();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Update card content
+        function updateCardContent() {
+            const message = document.getElementById('cardMessageInput').value;
+            const sender = document.getElementById('cardSenderInput').value;
+            
+            // Update data
+            cardData[currentCard].message = message;
+            cardData[currentCard].sender = sender;
+            
+            // Update card display
+            document.getElementById(currentCard + 'Message').textContent = message;
+            document.getElementById(currentCard + 'Sender').textContent = sender;
+            
+            // Update photo if exists
+            if (cardData[currentCard].photo) {
+                const photoElement = document.getElementById(currentCard + 'Photo');
+                if (photoElement) {
+                    if (currentCard === 'about') {
+                        photoElement.innerHTML = `<img src="${cardData[currentCard].photo}" class="w-full h-full object-cover rounded-full">`;
+                    } else if (currentCard === 'projects') {
+                        photoElement.innerHTML = `<img src="${cardData[currentCard].photo}" class="w-full h-full object-cover rounded-lg">`;
+                    }
+                }
+            }
+        }
+
+        // Reset card to default
+        function resetCard() {
+            const defaults = {
+                about: {
+                    message: "I believe in the power of creativity to transform ideas into beautiful realities. Every project is an opportunity to learn, grow, and make a positive impact! 🌸",
+                    sender: "Rechelle",
+                    photo: null
+                },
+                skills: {
+                    message: "I specialize in creating beautiful, functional designs that tell stories and solve problems. From concept to completion, I bring creativity and technical expertise to every project! 🚀",
+                    sender: "Your Designer",
+                    photo: null
+                },
+                projects: {
+                    message: "Each project represents a unique challenge and creative solution. I love turning complex problems into elegant, user-friendly experiences that make a difference! 💡",
+                    sender: "The Creator",
+                    photo: null
+                },
+                contact: {
+                    message: "I'd love to hear from you! Whether you have a project in mind, want to collaborate, or just want to say hello, don't hesitate to reach out. Let's create something amazing together! 🌟",
+                    sender: "Rechelle",
+                    photo: null
+                }
+            };
+            
+            cardData[currentCard] = { ...defaults[currentCard] };
+            loadCardData();
+            updateCardContent();
+            
+            // Reset photo display
+            const photoElement = document.getElementById(currentCard + 'Photo');
+            if (photoElement && currentCard === 'about') {
+                photoElement.innerHTML = `
+                    <svg class="w-12 h-12 text-pink-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                `;
+            } else if (photoElement && currentCard === 'projects') {
+                photoElement.innerHTML = `<span class="text-2xl">🎯</span>`;
+            }
+        }
+
+        // Download card content
+        function downloadCard() {
+            const data = cardData[currentCard];
+            const cardContent = `
+🌹 ${currentCard.toUpperCase()} CARD 🌹
+
+${data.message}
+
+With love,
+${data.sender}
+
+Date: ${new Date().toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            })}
+
+💖 From Rechelle's Portfolio 💖
+            `;
+            
+            const blob = new Blob([cardContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${currentCard}_card_content.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Card content saved successfully! 💖');
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-pink-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Add sparkles on card hover
+        document.querySelectorAll('.portfolio-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                createSparkles(this);
+            });
+        });
+
+        function createSparkles(element) {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'absolute w-2 h-2 bg-pink-400 rounded-full pointer-events-none z-10';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animation = 'sparkle 1s ease-out forwards';
+                    element.appendChild(sparkle);
+                    
+                    setTimeout(() => {
+                        if (sparkle.parentNode) {
+                            sparkle.parentNode.removeChild(sparkle);
+                        }
+                    }, 1000);
+                }, i * 100);
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        loadCardData();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9804f6aa0352bc4c',t:'MTc1ODA3MzkzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
